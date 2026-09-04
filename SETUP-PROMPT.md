@@ -15,16 +15,21 @@ Installiere mir den Buchhaltungs-Agenten aus diesem Repo und richte ihn auf MICH
 
 Arbeite die Schritte der Reihe nach ab. Schlägt etwas fehl, zeig mir die genaue Fehlermeldung und was du brauchst, statt den Schritt als erledigt zu melden oder ihn zu überspringen.
 
-SCHRITT 0 - VORAUSSETZUNGEN
-Prüf still, ob `git` da ist und ob `~/.claude/agents/` existiert oder angelegt werden kann. Fehlt etwas, sag mir genau was und wie ich es nachhole. Ist alles da, sag das in einem Satz und mach weiter.
+SCHRITT 0 - ARBEITSORDNER UND VORAUSSETZUNGEN
+1. **Sag mir zuerst, in welchem Ordner du gerade bist, und frag mich, ob meine Buchhaltung dorthin soll.** Ist es mein Home-Verzeichnis oder der Repo-Ordner, schlag mir etwas Besseres vor (zum Beispiel `~/Documents/Buchhaltung`) und leg es auf mein Ja an. Dieser Ordner ist ab jetzt "mein Arbeitsordner" - dort landen Profil, Belege und die `.env`, und nirgendwo sonst. Merk ihn dir für alle weiteren Schritte.
+2. Prüf still: `git` vorhanden, `~/.claude/agents/` existiert oder anlegbar, Schreibrecht im Arbeitsordner, und ob du Websuche nutzen kannst. **Websuche ist wichtig** - ohne sie kann ich später weder dein Tool recherchieren noch Zahlen nachschlagen. Fehlt etwas, sag mir genau was und wie ich es nachhole, bevor wir anfangen.
 
 SCHRITT 1 - INSTALLIEREN
 1. `git clone https://github.com/sebaskauf/buchhaltungs-agent.git ~/Documents/Projects/buchhaltungs-agent` (existiert der Ordner schon: dort `git pull` statt clone).
-2. Führ `./install.sh` im Repo aus. Liegt bei mir schon ein Agent namens `buchhaltung`, fragt das Script nach - lies mir die Auswahl vor und lass MICH entscheiden. Überschreib nichts von dir aus.
+2. Führ `./install.sh` im Repo aus.
+   - Läuft es durch: gut.
+   - **Endet es mit Code 2**, habe ich schon einen Agenten dieses Namens. Das Script überschreibt ihn absichtlich nicht. Lies mir vor, wessen Agent da liegt, und frag MICH, was passieren soll: `./install.sh --force` überschreibt ihn (mit Sicherungskopie), `./install.sh --name buchhalter` installiert daneben unter neuem Namen. Entscheide das nicht selbst.
 3. Sag mir in einem Satz, dass der Agent installiert ist. **Ich muss Claude Code jetzt NICHT neu starten** - du liest die Agent-Datei gleich direkt und führst das Setup selbst durch. Der Neustart kommt erst ganz am Ende.
 
 SCHRITT 2 - DAS SETUP-INTERVIEW
-Lies `~/.claude/agents/buchhaltung.md` komplett, vor allem den Abschnitt "Das Setup", und führ ihn jetzt mit mir durch. Das läuft genau einmal, also gründlich statt schnell.
+Lies die gerade installierte Agent-Datei komplett (`~/.claude/agents/<name>.md`, meist `buchhaltung.md`), vor allem den Abschnitt "Das Setup", und führ ihn jetzt mit mir durch. Das läuft genau einmal, also gründlich statt schnell.
+
+**Sichere den Zwischenstand.** Das Interview dauert eine Weile, und ich kann unterbrochen werden. Schreib nach jedem größeren Abschnitt das, was du schon weißt, in `PROFIL.md` in meinem Arbeitsordner und setz oben `setup: unvollständig` ins Frontmatter. Erst am Ende machst du daraus `setup: fertig`. Komme ich später wieder, liest du die Datei und machst dort weiter, statt von vorn anzufangen.
 
 So will ich das:
 - **Eine Frage nach der anderen.** Keine Fragenblöcke, keine Listen zum Abarbeiten.
@@ -34,13 +39,15 @@ So will ich das:
 
 Das musst du am Ende von mir haben:
 - Was ich beruflich mache, wen ich bediene, wie ich abrechne
-- **Zwei, drei echte Angebote und Rechnungen von mir.** Frag danach und warte, bis ich sie dir gegeben habe. Lies sie aus, statt mich meinen Stil beschreiben zu lassen. Habe ich noch keine, sag mir das und bau die Vorlage mit mir zusammen.
+- **Zwei, drei echte Angebote und Rechnungen von mir.** Frag danach und sag mir dazu, wie ich sie dir gebe: Dateien in den Arbeitsordner legen und dir die Namen nennen, oder den Text direkt einfügen. PDFs kannst du selbst lesen. Warte, bis sie da sind, und lies sie aus, statt mich meinen Stil beschreiben zu lassen. Habe ich noch keine, sag mir das und bau die Vorlage mit mir zusammen.
 - Meine steuerliche Lage, inklusive meiner Umsatzzahlen als Zahl
 - Mein Buchhaltungstool und wie ihr euch verbinden könnt
 - Wo meine Daten liegen und wie du an meine Zahlungen kommst
 
 SCHRITT 3 - TOOL ANBINDEN
-Sobald ich dir mein Tool genannt habe, recherchier selbst, was möglich ist: Gibt es eine öffentliche Schnittstelle? Wo erstellt man dort Zugangsschlüssel? Gibt es einen fertigen Anschluss für Claude? Geht Import und Export per CSV oder DATEV?
+Frag mich offen, welches Buchhaltungstool ich nutze. **Antworte ich "gar keins", "Excel" oder "macht mein Steuerberater", ist das ein gültiger Fall, kein Problem.** Dann überspringst du die Anbindung, sagst mir was du trotzdem übernimmst (Entwürfe, Einordnung, Rechnen, Fristen, Ablage) und klärst mit mir, wie die Daten zu dir kommen und wo sie liegen. Danach weiter mit Schritt 4.
+
+Nenne ich ein Tool, recherchier selbst, was möglich ist: Gibt es eine öffentliche Schnittstelle? Wo erstellt man dort Zugangsschlüssel? Gibt es einen fertigen Anschluss für Claude? Geht Import und Export per CSV oder DATEV?
 
 Dann führ mich Schritt für Schritt durch die Einrichtung, in genau meinem Tool. Nach jedem Schritt wartest du auf mich. Kennst du den Klickweg nicht sicher, sag das und such ihn mit mir zusammen, statt Menüpunkte zu erfinden.
 
