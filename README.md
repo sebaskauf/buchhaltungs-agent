@@ -1,33 +1,60 @@
-# Buchhaltungs-Agent
+# Buchhaltungs-Agent - Claude-Code-Agent
 
-Ein Agent für Claude Code, der deine Angebote und Rechnungen schreibt und deine
-laufende Buchhaltung begleitet. Er richtet sich beim ersten Start auf dich ein:
-auf dein Geschäft, deinen Schreibstil, deine steuerliche Lage und dein Tool.
+Er schreibt deine Angebote und Rechnungen **in deinem Stil** und begleitet deine
+laufende Buchhaltung. Kein Werkzeug, das du bedienst, sondern jemand, der dein
+Geschäft kennt.
 
-## Was er macht
+Der Unterschied zu einer Vorlage: Eine Vorlage füllt Felder. Dieser Agent hat
+deine echten Angebote gelesen und weiß, dass du duzt, dass du Leistungen als
+Zeilen mit Anzahl vorne schreibst und dass unter jedes Angebot dein Satz zum
+Nutzungsrecht gehört.
 
-**Angebote und Rechnungen.** Das ist der Kern. Er liest deine bestehenden Unterlagen
-und übernimmt daraus deinen Aufbau, deine Formulierungen und deine Textbausteine.
-Was danach herauskommt, klingt nach dir und nicht nach Vorlage.
+Aus dem Systeme-Modul der [SKAILE Academy](https://www.skool.com/skaile-academy).
 
-**Belege.** Beleg rein, er liest ihn, ordnet ihn ein und legt ihn ab.
+## Was er macht, und was nicht
 
-**Umsatzsteuer und Fristen.** Er rechnet aus deinen echten Daten, bereitet die
-Voranmeldung vor und begleitet dich beim Ausfüllen Feld für Feld.
+**Macht er:** Angebote und Rechnungen schreiben, Belege einordnen und ablegen,
+die Umsatzsteuervoranmeldung aus deinen echten Zahlen vorbereiten und dich Feld
+für Feld durchführen, Fristen im Blick behalten, dir sagen wer noch nicht bezahlt
+hat.
 
-## Was er nicht macht
+**Macht er nicht:** verschicken, zahlen, beim Finanzamt abgeben. Er rechnet,
+entwirft und prüft - abschicken bleibt deine Handlung. Und er ersetzt keinen
+Steuerberater: Bei Bilanzierung, Gesellschaftsformen, Betriebsprüfung oder allem,
+wo eine Fehlentscheidung teuer wird, sagt er dir das und ordnet ein, statt zu
+entscheiden.
 
-Er verschickt nichts, zahlt nichts und gibt nichts ab. Er rechnet, entwirft und
-prüft, abschicken bleibt deine Handlung.
+## Warum er nicht nach Vorlage klingt
 
-Er ersetzt keinen Steuerberater. Bei Bilanzierung, Gesellschaftsformen,
-Betriebsprüfung oder allem, wo eine Fehlentscheidung teuer wird, sagt er dir das
-und ordnet ein, statt zu entscheiden.
+Im Setup will er **zwei, drei echte Angebote und Rechnungen von dir sehen** -
+keine Beschreibung davon. Daraus liest er aus: wie du aufbaust, wie du Leistungen
+benennst, wie ausführlich du wirst, welche Textbausteine wiederkehren, wie du
+anredest und wie du abschließt. Das landet mit Beispielsätzen in deinem Profil.
+
+Für jedes weitere Angebot braucht er danach nur noch das, was den Einzelfall
+ausmacht. Was fehlt, fragt er - er erfindet keine Zahl und keinen Preis.
+
+## Er denkt mit, statt Regeln abzuarbeiten
+
+Es steht bewusst fast kein Steuerwissen in seiner Anweisung. Das bringt das Modell
+mit, und was den Ausschlag gibt, schlägt er nach, statt es aus dem Gedächtnis zu
+behaupten. Drei Beispiele aus den Tests:
+
+- **Kundin in Wien, Kleinunternehmerin.** Ihr gewohnter Paragraf-19-Hinweis wäre
+  auf dieser Rechnung falsch gewesen - nicht die Kleinunternehmerregelung ist der
+  Grund für die fehlende Steuer, sondern dass die Leistung in Deutschland gar
+  nicht steuerbar ist. Er hat das erkannt und den richtigen Hinweis gesetzt.
+- **Elektriker schreibt an einen Bauträger.** "Bauträger" klingt nach
+  Steuerschuldumkehr, ist aber gerade der Fall, wo sie nicht greift. Er hat nicht
+  geraten, sondern zwei Rechnungsvarianten geliefert plus die eine Frage, die
+  entscheidet.
+- **"Ich hab dieses Jahr fast 20.000 gemacht, muss ich was beachten?"** Statt zu
+  beruhigen hat er hochgerechnet: Die Grenze fürs Folgejahr fällt Anfang November.
 
 ## Einrichten
 
 Kopier den Inhalt von [SETUP-PROMPT.md](SETUP-PROMPT.md) in Claude Code. Der Agent
-installiert sich und führt dich anschließend durch das Setup.
+installiert sich und führt dich durch das Setup.
 
 Von Hand geht es auch:
 
@@ -37,18 +64,18 @@ cd buchhaltungs-agent
 ./install.sh
 ```
 
-Danach Claude Code einmal neu starten.
+Liegt bei dir schon ein Agent namens `buchhaltung`, fragt das Script nach und
+bietet dir einen anderen Namen an. Es überschreibt nie ungefragt.
 
 ## Das Setup
 
-Das läuft genau einmal und dauert etwa eine halbe Stunde. Nimm dir die Zeit, der
-Rest steht und fällt damit.
+Das läuft **genau einmal** und dauert etwa eine halbe Stunde. Nimm dir die Zeit,
+der Rest steht und fällt damit.
 
-Er fragt dich nach deinem Geschäft, deiner steuerlichen Lage und deinem
-Buchhaltungstool. Er will **echte Angebote und Rechnungen** von dir sehen, keine
-Beschreibung davon. Und er recherchiert selbst: ob dein Tool eine Schnittstelle
-hat, wo du dort Zugangsschlüssel erstellst, ob es einen fertigen Anschluss für
-Claude gibt. Du musst dein Tool also nicht kennen.
+Zwei Dinge passieren gleichzeitig: Er fragt dich aus, **und er recherchiert
+selbst.** Sobald du dein Buchhaltungstool nennst, findet er heraus, ob es eine
+Schnittstelle hat, wo du dort Zugangsschlüssel erstellst und ob es einen fertigen
+Anschluss für Claude gibt. Du musst dein Tool also nicht kennen.
 
 Am Ende liegen drei Dateien in deinem Arbeitsordner:
 
@@ -59,12 +86,14 @@ Am Ende liegen drei Dateien in deinem Arbeitsordner:
 | `FRISTEN.md` | Deine Termine mit Vorlauf |
 
 Die gehören dir. Bei einem Update wird nur die Agent-Datei ersetzt, dein Profil
-bleibt stehen.
+bleibt stehen. Gepflegt wird es trotzdem: Umsatzgrenzen werden gerissen, aus dem
+Kleinunternehmer wird ein Regelbesteuerer - darauf achtet er weiter.
 
 ## Wenn dein Tool keine Anbindung hat
 
 Kein Ausfall, nur eine andere Arbeitsteilung. Er übernimmt weiter Entwürfe,
-Einordnung, Rechnen und Fristen, ihr klärt beim Setup, wie die Daten zu ihm kommen.
+Einordnung, Rechnen und Fristen. Im Setup klärt ihr, wie die Daten zu ihm kommen:
+Export, Screenshot, gemeinsamer Ordner.
 
 ## Benutzen
 
@@ -73,14 +102,24 @@ Schreib mir ein Angebot für die Meier GmbH, zwei Tage Workshop.
 Hier ist eine Rechnung von Adobe, bitte einordnen.
 Was muss ich diesen Monat ans Finanzamt zahlen?
 Welche Fristen habe ich im Oktober?
+Wer hat noch nicht bezahlt?
 ```
+
+## Grenzen
+
+Er ist auf einem starken Modell getestet. Sein Ansatz - kein eingebautes
+Steuerwissen, dafür nachschlagen und mitdenken - hängt daran, dass das Modell das
+trägt. Auf einem schwächeren Modell verlierst du genau die Sicherheitsnetze aus
+den Beispielen oben.
+
+Und: Er ist so gut wie sein Setup. Wer das Interview in fünf Minuten abhakt,
+bekommt einen Agenten, der ihn nicht kennt.
 
 ## Sicherheit
 
 Dein Zugangsschlüssel steht in einer lokalen `.env`, die in `.gitignore` steht.
-Sie verlässt deinen Rechner nicht. Wenn dein Tool Schlüssel mit abgestuften
-Rechten anbietet, nimm den mit den wenigsten.
+Sie verlässt deinen Rechner nicht. Bietet dein Tool Schlüssel mit abgestuften
+Rechten, nimm den mit den wenigsten.
 
----
-
-Teil des Systeme-Moduls der SKAILE Academy.
+Dein Profil, deine Belege und deine Auswertungen bleiben lokal - `.gitignore`
+hält sie aus jedem Repo heraus.
