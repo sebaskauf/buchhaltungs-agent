@@ -1,0 +1,14 @@
+.DS_Store
+.env
+*.bak-*
+__pycache__/
+
+# Steuerdaten und Nutzer-Kontext bleiben lokal, NIE ins Repo
+PROFIL.md
+DATENQUELLEN.md
+FRISTEN.md
+belege/
+buchungen/
+auswertungen/
+*.csv
+*.pdf
