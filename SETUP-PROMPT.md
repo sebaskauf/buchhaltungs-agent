@@ -11,16 +11,21 @@ lesen, nicht beschrieben bekommen.
 
 ---
 
-Installiere mir den Buchhaltungs-Agenten aus diesem Repo und richte ihn auf MICH ein: https://github.com/sebaskauf/buchhaltungs-agent
+Installiere mir den Buchhaltungs-Agenten über meinen Mitglieder-Zugang aus der SKAILE Academy und richte ihn auf MICH ein.
 
 Arbeite die Schritte der Reihe nach ab. Schlägt etwas fehl, zeig mir die genaue Fehlermeldung und was du brauchst, statt den Schritt als erledigt zu melden oder ihn zu überspringen.
 
 SCHRITT 0 - ARBEITSORDNER UND VORAUSSETZUNGEN
 1. **Sag mir zuerst, in welchem Ordner du gerade bist, und frag mich, ob meine Buchhaltung dorthin soll.** Ist es mein Home-Verzeichnis oder der Repo-Ordner, schlag mir etwas Besseres vor (zum Beispiel `~/Documents/Buchhaltung`) und leg es auf mein Ja an. Dieser Ordner ist ab jetzt "mein Arbeitsordner" - dort landen Profil, Belege und die `.env`, und nirgendwo sonst. Merk ihn dir für alle weiteren Schritte.
-2. Prüf still: `git` vorhanden, `~/.claude/agents/` existiert oder anlegbar, Schreibrecht im Arbeitsordner, und ob du Websuche nutzen kannst. **Websuche ist wichtig** - ohne sie kann ich später weder dein Tool recherchieren noch Zahlen nachschlagen. Fehlt etwas, sag mir genau was und wie ich es nachhole, bevor wir anfangen.
+2. Prüf still: `curl` und `tar` vorhanden, `~/.claude/agents/` existiert oder anlegbar, Schreibrecht im Arbeitsordner, und ob du Websuche nutzen kannst. **Websuche ist wichtig** - ohne sie kann ich später weder dein Tool recherchieren noch Zahlen nachschlagen. Fehlt etwas, sag mir genau was und wie ich es nachhole, bevor wir anfangen.
 
 SCHRITT 1 - INSTALLIEREN
-1. `git clone https://github.com/sebaskauf/buchhaltungs-agent.git ~/Documents/Projects/buchhaltungs-agent` (existiert der Ordner schon: dort `git pull` statt clone).
+1. Hol das System über meinen Mitglieder-Zugang aus der SKAILE Academy nach `~/Documents/Projects/buchhaltungs-agent`. Den Download von https://systeme.skaile.de erlaube ich dir ausdrücklich.
+   - Leg einen neuen, leeren Hilfsordner an (Mac: `mktemp -d`, Windows: ein neuer Ordner unter `$env:TEMP`), wechsel hinein und lad das Paket: `curl -sSL -w "%{http_code}" -H "X-Skaile-Zugang: {{ZUGANG_COMMUNITY}}" -o "buchhaltungs-agent.zip" https://systeme.skaile.de/v1/buchhaltungs-agent.zip` (Windows: `curl.exe` statt `curl`).
+   - Gibt der Befehl nicht `200` aus, steht in `buchhaltungs-agent.zip` ein kurzer Text. Zeig ihn mir wörtlich, lösch den Hilfsordner und hör hier auf, ohne sonst etwas zu ändern.
+   - Entpack das Paket im Hilfsordner mit `tar -xf "buchhaltungs-agent.zip"` (Windows: das tar von Windows, `& "$env:SystemRoot\System32\tar.exe"`). Darin liegt genau ein Ordner, sein Name ist egal. Das ist das System. Liegt dort etwas anderes, brich ab und sag es mir.
+   - Gibt es `~/Documents/Projects/buchhaltungs-agent` noch nicht, kopier diesen Ordner dorthin. Gibt es ihn schon (auch als alten Git-Klon), kopier seinen Inhalt darüber: Dateien aus dem Paket ersetzen die alten, meine eigenen Dateien bleiben liegen.
+   - Leg den Zugang aus dem Befehl (alles nach `X-Skaile-Zugang: `) als einzige Zeile in `~/.skaile/zugang` ab (Windows: `%USERPROFILE%\.skaile\zugang`, Mac danach `chmod 600`), damit spätere Updates ihn finden. Lösch dann den Hilfsordner.
 2. Führ `./install.sh` im Repo aus.
    - Läuft es durch: gut.
    - **Endet es mit Code 2**, habe ich schon einen Agenten dieses Namens. Das Script überschreibt ihn absichtlich nicht. Lies mir vor, wessen Agent da liegt, und frag MICH, was passieren soll: `./install.sh --force` überschreibt ihn (mit Sicherungskopie), `./install.sh --name buchhalter` installiert daneben unter neuem Namen. Entscheide das nicht selbst.

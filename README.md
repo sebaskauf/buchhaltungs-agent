@@ -59,8 +59,10 @@ installiert sich und führt dich durch das Setup.
 Von Hand geht es auch:
 
 ```
-git clone https://github.com/sebaskauf/buchhaltungs-agent.git
-cd buchhaltungs-agent
+# Nur mit deinem Mitglieder-Zugang aus der SKAILE Academy (steht im Setup-Prompt):
+mkdir -p ~/Documents/Projects/buchhaltungs-agent && cd ~/Documents/Projects/buchhaltungs-agent
+curl -sSL -w "%{http_code}\n" -H "X-Skaile-Zugang: $(cat ~/.skaile/zugang)" -o paket.zip https://systeme.skaile.de/v1/buchhaltungs-agent.zip
+tar -xf paket.zip --strip-components=1 && rm paket.zip
 ./install.sh
 ```
 
